@@ -167,6 +167,78 @@ blockquote { border-left: 4px solid #ddd; margin: 1rem 0; padding: .5rem 1rem; c
 .alert-caution { border-color: #cf222e; background: #fff0f0; }
 .alert-caution .alert-title { color: #cf222e; }
 
+/* メンション（hugo-theme-issues と同じ見た目） */
+.mention {
+  display: inline-block;
+  padding: 0.2em 0.4em;
+  background-color: #e6f3ff;
+  color: #0969da;
+  border: 1px solid #b6d7ff;
+  border-radius: 16px;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.mention:hover {
+  background-color: #cfe7ff;
+  border-color: #80b3ff;
+  text-decoration: none;
+}
+
+/* アバター。画像が無いときは頭文字の丸（背景色はテンプレートが名前から決める） */
+.comment-avatar,
+.page-byline-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.avatar-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+/* ページの作成者（タイトルの下） */
+.page-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -0.25rem 0 1rem;
+}
+.page-byline-author { font-weight: 600; }
+.page-byline-date { font-size: 0.85rem; color: #666; }
+
+/* コメント（hugo-theme-issues と同じ見た目）。
+   アバターは 32px の枠の中央に 24px で置き、区切り線と本文をその幅だけ字下げする。
+   返信は --comment-depth（返信の深さ）× 2em だけ字下げする */
+.comment { margin-bottom: 1rem; }
+.comment-reply { margin-left: calc(var(--comment-depth, 1) * 2em); }
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.comment-header .comment-avatar { margin: 0 4px; }
+.comment-author { font-weight: 600; }
+.comment-date { font-size: 0.85rem; color: #666; }
+.comment-divider {
+  margin: -6px 0 6px 32px;
+  border: none;
+  border-top: 1px solid #ccc;
+}
+.comment-body { margin: 0 0 0 32px; }
+.comment-body > :first-child { margin-top: 0; }
+.comment-body > :last-child { margin-bottom: 0; }
+
 /* ページメタ */
 .page-meta {
   margin-top: 2rem;

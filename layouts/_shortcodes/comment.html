@@ -1,0 +1,22 @@
+{{- /*
+  ページのコメントを表示する。
+  引数:
+    name    … 投稿者の表示名
+    icon    … 投稿者のアバター（画像の URL か、ページのフォルダにある画像のファイル名）。空なら頭文字の丸
+    created … 投稿日時
+    depth   … 返信の深さ（0 がトップレベル）。1 以上なら返信として字下げする
+  中身は Markdown として表示する。
+*/ -}}
+{{- $name := .Get "name" | default "" }}
+{{- $depth := int (.Get "depth" | default 0) }}
+<div class="comment{{ if gt $depth 0 }} comment-reply{{ end }}"{{ if gt $depth 0 }} style="--comment-depth: {{ $depth }}"{{ end }}>
+  <div class="comment-header">
+    {{ partial "user-avatar.html" (dict "page" .Page "name" $name "icon" (.Get "icon") "class" "comment-avatar") }}
+    <span class="comment-author">{{ $name }}</span>
+    <span class="comment-date">{{ .Get "created" }}</span>
+  </div>
+  <hr class="comment-divider">
+  <div class="comment-body">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</div>
