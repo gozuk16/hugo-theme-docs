@@ -5,6 +5,15 @@
 {{ define "main" }}
   <article>
     <h1>{{ .Title }}</h1>
+    {{- with .Params.author }}
+      <p class="page-byline">
+        {{ partial "user-avatar.html" (dict "page" $ "name" . "icon" $.Params.author_avatar "class" "page-byline-avatar") }}
+        <span class="page-byline-author">{{ . }}</span>
+        {{- if not $.Lastmod.IsZero }}
+          <span class="page-byline-date">最終更新: {{ $.Lastmod.UTC.Format "2006-01-02" }}</span>
+        {{- end }}
+      </p>
+    {{- end }}
     {{ .Content }}
     {{- if or .Params.confluence_url .Params.labels }}
       <footer class="page-meta">
