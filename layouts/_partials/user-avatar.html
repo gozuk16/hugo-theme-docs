@@ -1,0 +1,39 @@
+{{- /*
+  ユーザーのアバターを表示する。
+  引数（dict）:
+    page  … アバターの画像をページのリソースから探すためのページ
+    name  … ユーザーの表示名（代替テキストと頭文字に使う）
+    icon  … 画像の URL（http(s) で始まる）か、ページのフォルダにある画像のファイル名。空でもよい
+    class … img・span に付けるクラス
+  画像が無い（icon が空、またはファイルがページのフォルダに無い）ときは、名前の頭文字を丸の中に表示する。
+  丸の色は名前から決めるので、同じ人はどのページでも同じ色になる。
+*/ -}}
+{{- $name := .name | default "" }}
+{{- $icon := .icon | default "" }}
+{{- $class := .class | default "user-avatar" }}
+{{- $src := "" }}
+{{- if or (hasPrefix $icon "https://") (hasPrefix $icon "http://") }}
+  {{- $src = $icon }}
+{{- else if and $icon .page }}
+  {{- with .page.Resources.Get $icon }}{{ $src = .RelPermalink }}{{ end }}
+{{- end }}
+{{- if $src }}
+<img src="{{ $src }}" class="{{ $class }}" alt="{{ $name }}" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">
+{{- else }}
+  {{- /* 英字の名前は最初と最後の語の頭文字（Kenichiro GOZU → KG）、それ以外は先頭の 1 文字（山田 太郎 → 山）。
+         名前が空、または先頭が文字・数字でないときは ? にする */}}
+  {{- $trimmed := trim $name "  " }}
+  {{- $words := split $trimmed " " }}
+  {{- $initials := "?" }}
+  {{- if findRE `^[\p{L}\p{N}]` $trimmed }}
+    {{- $initials = substr $trimmed 0 1 }}
+    {{- if and (gt (len $words) 1) (findRE `^[A-Za-z]` $trimmed) }}
+      {{- $last := index $words (sub (len $words) 1) }}
+      {{- if findRE `^[A-Za-z]` $last }}
+        {{- $initials = printf "%s%s" $initials (substr $last 0 1) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- $hue := mod (hash.FNV32a $name) 360 }}
+<span class="{{ $class }} avatar-initials" style="background-color: hsl({{ $hue }} 45% 45%)" role="img" aria-label="{{ $trimmed | default "?" }}">{{ upper $initials }}</span>
+{{- end }}
